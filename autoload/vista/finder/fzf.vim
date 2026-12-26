@@ -90,7 +90,9 @@ function! vista#finder#fzf#sink(line, ...) abort
     call vista#source#GotoWin()
   endif
   call vista#util#Cursor(lnum, col)
-  normal! zz
+  if g:vista_enable_centering_jump
+    normal! zz
+  endif
   call call('vista#util#Blink', get(g:, 'vista_blink', [2, 100]))
 endfunction
 
@@ -128,7 +130,9 @@ function! s:project_sink(line) abort
   let relpath = parts[3]
   execute 'edit' relpath
   call vista#util#Cursor(lnum, 1)
-  normal! zz
+  if g:vista_enable_centering_jump
+    normal! zz
+  endif
 endfunction
 
 function! s:ProjectRun(...) abort
